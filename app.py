@@ -196,6 +196,21 @@ def show_main():
         base_device = device_id.rsplit("_", 1)[0]
         prev = st.session_state.device_inputs[device_id]
 
+    device_to_add = st.selectbox("Select a device and click 'Add Device', repeat for all the devices you own", list(device_ef.keys()))
+    if st.button("➕ Add Device"):
+        count = sum(d.startswith(device_to_add) for d in st.session_state.device_list)
+        new_id = f"{device_to_add}_{count}"
+        st.session_state.device_list.append(new_id)
+        st.session_state.device_inputs[new_id] = {
+            "years": 1.0,
+            "used": "New",
+            "shared": "Personal",
+            "eol": "I bring it to a certified e-waste collection center"
+        }
+        st.success(f"{device_to_add} added successfully!")
+
+    total_prod, total_eol = 0, 0
+
 
         # === INIZIO CONTENITORE AZZURRO ===
         st.markdown(f"""
@@ -699,5 +714,6 @@ elif st.session_state.page == "main":
     show_main()
 elif st.session_state.page == "results":
     show_results()
+
 
 
